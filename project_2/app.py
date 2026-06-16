@@ -26,7 +26,7 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
-st.title("반도체 공정 SPC + 공정능력분석 대시보드")
+st.title("SPC + 공정능력분석 대시보드")
 st.markdown("---")
 
 # ============================================================
