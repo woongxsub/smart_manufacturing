@@ -509,17 +509,24 @@ with tab2:
         name='정규분포 곡선'
     ))
 
-    # 규격선 및 기준선 (겹침 방지: 위치를 교대로 배치)
+    # 규격선 및 기준선 — y를 paper 기준으로 분산 배치해 겹침 방지
     vline_specs = [
-        (LSL,         C_RED,   f'LSL={LSL:.1f}',        'top left'),
-        (USL,         C_RED,   f'USL={USL:.1f}',        'top right'),
-        (target,      C_GREEN, f'Target={target:.1f}',  'bottom right'),
-        (cr['xbar'],  C_BLUE,  f'X̄={cr["xbar"]:.2f}',  'bottom left'),
+        (LSL,         C_RED,   f'LSL={LSL:.1f}',        0.97, 'right'),
+        (USL,         C_RED,   f'USL={USL:.1f}',        0.97, 'left'),
+        (target,      C_GREEN, f'Target={target:.1f}',  0.62, 'right'),
+        (cr['xbar'],  C_BLUE,  f'X̄={cr["xbar"]:.2f}',  0.38, 'left'),
     ]
-    for val, clr, lbl, pos in vline_specs:
-        fig_hist.add_vline(x=val, line_color=clr, line_dash='dash',
-                           annotation_text=lbl, annotation_position=pos,
-                           annotation_font_size=11)
+    for val, clr, lbl, y_pos, xanchor in vline_specs:
+        fig_hist.add_vline(
+            x=val, line_color=clr, line_dash='dash',
+            annotation=dict(
+                text=lbl,
+                yref='paper',
+                y=y_pos,
+                xanchor=xanchor,
+                font=dict(size=11),
+            ),
+        )
 
     fig_hist.update_layout(
         title="측정값 분포 및 규격 한계",
